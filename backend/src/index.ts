@@ -213,7 +213,54 @@ app.post("/api/send", async (req: express.Request, res: express.Response) => {
   };
 
   try {
-    const response = await fetch("https://api.brevo.com/v3/smtp/email", {
+    // First request: send inquiry to yourself
+    const inquiryHtml = `
+      <html>
+        <body>
+          <h2>New Portfolio Inquiry</h2>
+          <p><strong>Name:</strong> ${senderName}</p>
+          <p><strong>Email:</strong> ${senderEmail}</p>
+          <p><strong>Reason to Contact:</strong> ${reasonToContact}</p>
+          <p><strong>Message:</strong></p>
+          <p>${senderMsg.replace(/\n/g, "<br>")}</p>
+        </body>
+      </html>
+    `;
+
+    const inquiryResponse = await fetch("https://api.brevo.com/v3/smtp/email", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "api-key": process.env.BREVO_API_KEY || "",
+      },
+      body: JSON.stringify({
+        sender: {
+          name: "Tushar Ingale - Contact Team",
+          email: process.env.SENDER_EMAIL,
+        },
+        to: [
+          {
+            email: process.env.SENDER_EMAIL || "",
+            name: "Tushar Ingale",
+          },
+        ],
+        replyTo: {
+          email: senderEmail,
+          name: senderName,
+        },
+        subject: `New Portfolio Inquiry: ${reasonToContact}`,
+        htmlContent: inquiryHtml,
+      }),
+    });
+
+    if (!inquiryResponse.ok) {
+      const errorText = await inquiryResponse.text();
+      console.error("Brevo API Error (Inquiry):", errorText);
+      return res.status(500).json({ error: "Failed to send inquiry email" });
+    }
+
+    // Second request: send acknowledgement to visitor
+    const ackResponse = await fetch("https://api.brevo.com/v3/smtp/email", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -230,20 +277,15 @@ app.post("/api/send", async (req: express.Request, res: express.Response) => {
             name: senderName,
           },
         ],
-        bcc: [
-          {
-            email: process.env.SENDER_EMAIL,
-          },
-        ],
         subject: mailOptions.subject,
         htmlContent: emailHtml,
       }),
     });
 
-    if (!response.ok) {
-      const errorText = await response.text();
-      console.error("Brevo API Error:", errorText);
-      return res.status(500).json({ error: "Failed to send email" });
+    if (!ackResponse.ok) {
+      const errorText = await ackResponse.text();
+      console.error("Brevo API Error (Acknowledgement):", errorText);
+      return res.status(500).json({ error: "Failed to send acknowledgement email" });
     }
 
     return res.status(200).json({
