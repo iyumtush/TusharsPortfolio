@@ -12,7 +12,7 @@ const PORT = process.env.PORT || 5000;
 
 // Enable CORS
 const allowedOrigins = [
-  "https://tushardev-bice.vercel.app/",
+  "https://tushardev-bice.vercel.app",
 ];
 
 app.use(
@@ -49,11 +49,6 @@ app.post("/api/send", async (req: express.Request, res: express.Response) => {
     return res.status(400).json({ error: "Invalid input data" });
   }
 
-  if (!validator.isEmail(senderEmail)) {
-    return res.status(400).json({ error: "Email format is not valid" });
-  }
-
-  // Basic email validation only
   if (!validator.isEmail(senderEmail)) {
     return res.status(400).json({ error: "Email format is not valid" });
   }
