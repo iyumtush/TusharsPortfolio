@@ -1,0 +1,22 @@
+# Tushar Ingale - Student Developer Portfolio
+
+## About
+Tushar Ingale is a Student Developer and Full-Stack Engineer based in Nagpur, India. He specializes in Full-Stack Web Development, primarily using React, Next.js, and Node.js.
+
+## Skills
+- **Languages**: JavaScript, TypeScript, SQL, HTML5, CSS3, Java
+- **Frameworks**: Next.js, React, Node.js, Express.js, Tailwind CSS
+- **Tools & Databases**: PostgreSQL, Prisma ORM, MySQL, Git, GitHub, Vercel
+
+## Projects
+- **CollegeDocs**: Automated Document Generation System for KDKCE Nagpur.
+- **Portfolio**: This website, showcasing his work and skills.
+
+## Contact
+- **Email**: tusharingale654@gmail.com
+- **GitHub**: https://github.com/iyumtush
+- **LinkedIn**: https://linkedin.com/in/tushar-ingale
+
+## Content Structure
+- `/`: Main landing page with Hero, About, Skills, Experience, Projects, and Contact sections.
+- `/resume`: Direct link to view/download resume.
