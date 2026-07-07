@@ -1,7 +1,6 @@
 import express from "express";
 import cors from "cors";
 import dotenv from "dotenv";
-import nodemailer from "nodemailer";
 import validator from "validator";
 
 // Load environment variables
@@ -163,7 +162,7 @@ app.post("/api/send", async (req: express.Request, res: express.Response) => {
       <body>
         <div class="container">
           <div class="header">
-            <img class="logo" src="https://tushar-ingale.vercel.app/images/logo.png" alt="Logo">
+            <img class="logo" src="https://tushardev-bice.vercel.app/images/logo.png" alt="Logo">
             <span class="brand">Tushar Ingale</span>
           </div>
 
@@ -213,21 +212,45 @@ app.post("/api/send", async (req: express.Request, res: express.Response) => {
     },
   };
 
-  const transporter = nodemailer.createTransport({
-    service: "gmail",
-    auth: {
-      user: process.env.EMAIL_FROM,
-      pass: process.env.EMAIL_PASSWORD,
-    },
-  });
-
   try {
-    await transporter.sendMail(mailOptions);
+    const response = await fetch("https://api.brevo.com/v3/smtp/email", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "api-key": process.env.BREVO_API_KEY || "",
+      },
+      body: JSON.stringify({
+        sender: {
+          name: "Tushar Ingale - Contact Team",
+          email: process.env.SENDER_EMAIL,
+        },
+        to: [
+          {
+            email: senderEmail,
+            name: senderName,
+          },
+        ],
+        bcc: [
+          {
+            email: process.env.SENDER_EMAIL,
+          },
+        ],
+        subject: mailOptions.subject,
+        htmlContent: emailHtml,
+      }),
+    });
+
+    if (!response.ok) {
+      const errorText = await response.text();
+      console.error("Brevo API Error:", errorText);
+      return res.status(500).json({ error: "Failed to send email" });
+    }
+
     return res.status(200).json({
       message: `Email has been sent to ${senderEmail} successfully`,
     });
   } catch (err) {
-    console.error(`Error sending email to ${senderEmail}:`, err);
+    console.error("Brevo request failed:", err);
     return res.status(500).json({ error: "Failed to send email" });
   }
 });
@@ -239,5 +262,5 @@ app.get("/health", (req, res) => {
 
 // Start the server
 app.listen(PORT, () => {
-  console.log(`⚡️[server]: Backend is running at http://localhost:${PORT}`);
+  console.log(`⚡️[server]: Backend is running at https://tusharsportfolio.onrender.com`);
 });
