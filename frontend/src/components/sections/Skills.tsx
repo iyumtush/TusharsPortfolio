@@ -44,7 +44,7 @@ const Marquee: FC<MarqueeProps> = ({ skills, direction }) => {
   const animationDuration = marqueeWidth > 0 ? marqueeWidth / speedFactor : 0;
 
   const animateX =
-    direction === "right" ? [0, -marqueeWidth] : [-marqueeWidth, 0];
+    direction === "left" ? [0, -marqueeWidth] : [-marqueeWidth, 0];
 
   return (
     <div className="my-2">

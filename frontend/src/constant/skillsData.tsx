@@ -31,6 +31,7 @@ import {
   SiNextdotjs,
   SiPostman,
   SiReplit,
+  SiSpringboot,
   SiTailwindcss,
   SiTypescript,
   SiVercel,
@@ -56,6 +57,7 @@ export const skillsData: SkillsDataProps[] = [
   {
     title: "Languages & Databases",
     data: [
+      { title: "Java", logoComponent: FaJava, color: "#ED8B00" },
       { title: "TypeScript", logoComponent: SiTypescript, color: "#3178C6" },
       { title: "JavaScript", logoComponent: FaSquareJs, color: "#F7DF1E" },
       { title: "Python", logoComponent: FaPython, color: "#3776AB" },
@@ -67,6 +69,7 @@ export const skillsData: SkillsDataProps[] = [
   {
     title: "Frameworks & Libraries",
     data: [
+      { title: "Spring Boot", logoComponent: SiSpringboot, color: "#6DB33F" },
       { title: "React", logoComponent: FaReact, color: "#61DAFB" },
       { title: "Next.js", logoComponent: SiNextdotjs, color: "#d4d4d8" },
       { title: "Express.js", logoComponent: SiExpress, color: "#d4d4d8" },

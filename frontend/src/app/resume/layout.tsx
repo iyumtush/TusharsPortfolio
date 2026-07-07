@@ -11,7 +11,7 @@ export const metadata: Metadata = {
     title: "Resume - Tushar Ingale",
     description:
       "View and download Tushar Ingale's professional resume featuring his experience and skills as a student developer.",
-    url: "https://tushar-ingale.vercel.app/resume",
+    url: "https://tushardev-bice.vercel.app/resume",
     siteName: "Tushar Ingale",
     images: [
       {
