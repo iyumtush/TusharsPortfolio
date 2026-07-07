@@ -213,7 +213,15 @@ app.post("/api/send", async (req: express.Request, res: express.Response) => {
   };
 
   try {
-    console.log("Using sender:", process.env.SENDER_EMAIL);
+    const senderAddress = process.env.SENDER_EMAIL || process.env.EMAIL_FROM;
+    if (!senderAddress) {
+      console.error("Missing sender email. Set SENDER_EMAIL or EMAIL_FROM in the environment.");
+      return res.status(500).json({
+        error: "Server configuration error: sender email is missing.",
+      });
+    }
+
+    console.log("Using sender:", senderAddress);
     console.log("Brevo API key present:", !!process.env.BREVO_API_KEY);
 
     // First request: send inquiry to yourself
@@ -239,11 +247,11 @@ app.post("/api/send", async (req: express.Request, res: express.Response) => {
       body: JSON.stringify({
         sender: {
           name: "Tushar Ingale - Contact Team",
-          email: process.env.SENDER_EMAIL,
+          email: senderAddress,
         },
         to: [
           {
-            email: process.env.SENDER_EMAIL || "",
+            email: senderAddress || "",
             name: "Tushar Ingale",
           },
         ],
@@ -275,7 +283,7 @@ app.post("/api/send", async (req: express.Request, res: express.Response) => {
       body: JSON.stringify({
         sender: {
           name: "Tushar Ingale - Contact Team",
-          email: process.env.SENDER_EMAIL,
+          email: senderAddress,
         },
         to: [
           {
