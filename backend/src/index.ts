@@ -6,6 +6,16 @@ import validator from "validator";
 // Load environment variables
 dotenv.config();
 
+console.log("===== ENV DEBUG =====");
+console.log(
+  Object.keys(process.env).filter(
+    (key) => key.includes("EMAIL") || key.includes("BREVO")
+  )
+);
+console.log("SENDER_EMAIL:", process.env.SENDER_EMAIL);
+console.log("EMAIL_FROM:", process.env.EMAIL_FROM);
+console.log("===== END ENV DEBUG =====");
+
 const app = express();
 const PORT = process.env.PORT || 5000;
 
