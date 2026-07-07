@@ -12,9 +12,7 @@ const PORT = process.env.PORT || 5000;
 
 // Enable CORS
 const allowedOrigins = [
-  "http://localhost:3000",
-  "http://localhost:3001",
-  "https://tushar-ingale.vercel.app",
+  "https://tushardev-bice.vercel.app/",
 ];
 
 app.use(
@@ -55,22 +53,9 @@ app.post("/api/send", async (req: express.Request, res: express.Response) => {
     return res.status(400).json({ error: "Email format is not valid" });
   }
 
-  // QuickEmailVerification Integration (Optional validation)
-  const qevKey = process.env.QEV_API_KEY;
-  if (qevKey && qevKey !== "your-quick-email-verification-api-key") {
-    try {
-      const qevResponse = await fetch(
-        `http://api.quickemailverification.com/v1/verify?email=${senderEmail}&apikey=${qevKey}`
-      );
-      const data = (await qevResponse.json()) as any;
-      console.log("QuickEmailVerification response:", data);
-      if (data && data.result !== "valid") {
-        return res.status(400).json({ error: "Email address is not valid" });
-      }
-    } catch (err) {
-      console.error("QuickEmailVerification API failed:", err);
-      // Fallback: Proceed even if verification service fails
-    }
+  // Basic email validation only
+  if (!validator.isEmail(senderEmail)) {
+    return res.status(400).json({ error: "Email format is not valid" });
   }
 
   // Generate Email HTML Content (Visual replica of react-email template)
