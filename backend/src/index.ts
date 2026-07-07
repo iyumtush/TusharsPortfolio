@@ -213,6 +213,9 @@ app.post("/api/send", async (req: express.Request, res: express.Response) => {
   };
 
   try {
+    console.log("Using sender:", process.env.SENDER_EMAIL);
+    console.log("Brevo API key present:", !!process.env.BREVO_API_KEY);
+
     // First request: send inquiry to yourself
     const inquiryHtml = `
       <html>
@@ -256,7 +259,10 @@ app.post("/api/send", async (req: express.Request, res: express.Response) => {
     if (!inquiryResponse.ok) {
       const errorText = await inquiryResponse.text();
       console.error("Brevo API Error (Inquiry):", errorText);
-      return res.status(500).json({ error: "Failed to send inquiry email" });
+      return res.status(500).json({
+        error: "Brevo inquiry request failed",
+        details: errorText,
+      });
     }
 
     // Second request: send acknowledgement to visitor
@@ -285,7 +291,10 @@ app.post("/api/send", async (req: express.Request, res: express.Response) => {
     if (!ackResponse.ok) {
       const errorText = await ackResponse.text();
       console.error("Brevo API Error (Acknowledgement):", errorText);
-      return res.status(500).json({ error: "Failed to send acknowledgement email" });
+      return res.status(500).json({
+        error: "Brevo acknowledgement request failed",
+        details: errorText,
+      });
     }
 
     return res.status(200).json({
