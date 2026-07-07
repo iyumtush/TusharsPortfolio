@@ -41,6 +41,8 @@ export const ContactFormCard = () => {
           }),
         });
 
+
+        
         console.log("Sending request to:", `${apiUrl}/api/send`);
         console.log("Response status:", response.status);
         const data = await response.json();
