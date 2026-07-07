@@ -65,148 +65,67 @@ app.post("/api/send", async (req: express.Request, res: express.Response) => {
   // Generate Email HTML Content (Visual replica of react-email template)
   const emailHtml = `
     <!DOCTYPE html>
-    <html>
+    <html lang="en">
       <head>
-        <meta charset="utf-8">
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <title>Message Received</title>
-        <style>
-          body {
-            background: radial-gradient(125% 125% at 50% 10%, #000 40%, #6633ee 100%);
-            padding: 40px 20px;
-            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
-            color: #ffffff;
-            line-height: 1.5;
-            margin: 0;
-          }
-          .container {
-            max-width: 600px;
-            margin: 0 auto;
-            background-color: rgba(255, 255, 255, 0.03);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 12px;
-            padding: 30px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
-          }
-          .header {
-            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-            padding-bottom: 20px;
-            margin-bottom: 30px;
-            display: flex;
-            align-items: center;
-          }
-          .logo {
-            width: 40px;
-            height: 40px;
-            object-fit: contain;
-            border: 1px solid #6633ee;
-            border-radius: 8px;
-            padding: 4px;
-          }
-          .brand {
-            font-size: 20px;
-            font-weight: bold;
-            margin-left: 12px;
-            color: #ffffff;
-          }
-          .heading {
-            font-size: 24px;
-            font-weight: bold;
-            margin-bottom: 15px;
-            color: #a855f7;
-          }
-          .text {
-            font-size: 16px;
-            color: #dddddd;
-            margin-bottom: 16px;
-          }
-          .label {
-            font-size: 16px;
-            font-weight: bold;
-            margin-top: 20px;
-            color: #ffffff;
-          }
-          .code-block {
-            background-color: rgba(255,255,255,0.08);
-            padding: 16px;
-            border-radius: 8px;
-            font-family: monospace;
-            font-size: 14px;
-            white-space: pre-wrap;
-            line-height: 1.4;
-            color: #ffffff;
-            margin-top: 8px;
-            border-left: 3px solid #6633ee;
-          }
-          .social-section {
-            margin-top: 30px;
-            padding-top: 20px;
-            border-top: 1px solid rgba(255,255,255,0.1);
-            text-align: center;
-          }
-          .social-links {
-            display: inline-flex;
-            gap: 12px;
-            list-style: none;
-            padding: 0;
-            margin: 15px 0;
-          }
-          .social-links li {
-            background-color: rgba(255,255,255,0.08);
-            padding: 8px 16px;
-            border-radius: 8px;
-          }
-          .social-links a {
-            color: #a855f7;
-            text-decoration: none;
-            font-weight: bold;
-            font-size: 14px;
-          }
-          .footer-text {
-            font-size: 12px;
-            margin-top: 30px;
-            color: #aaaaaa;
-            text-align: center;
-          }
-        </style>
       </head>
-      <body>
-        <div class="container">
-          <div class="header">
-            <img class="logo" src="https://tushardev-bice.vercel.app/images/logo.png" alt="Logo">
-            <span class="brand">Tushar Ingale</span>
-          </div>
-
-          <div class="heading">Hey ${senderName}! 🚀</div>
-          <div class="text">
-            Thanks a bunch for reaching out! 🎉 <br />
-            Your message just landed safely in my inbox, and I've already notified the caffeine team (aka me) to get on it ASAP.
-          </div>
-
-          <div class="text">
-            Here's a quick recap of what you sent, in case you forgot:
-          </div>
-
-          <div class="label">📌 Reason to Contact: <strong>${reasonToContact}</strong></div>
-          <div class="label">💬 Message:</div>
-          <div class="code-block">${senderMsg}</div>
-
-          <div class="text" style="margin-top: 20px;">
-            I'll get back to you soon—probably sooner than your food delivery app says "just 10 more minutes." 🍕
-          </div>
-
-          <div class="social-section">
-            <div class="text" style="font-size: 14px;">Connect with me:</div>
-            <ul class="social-links">
-              <li><a href="https://github.com/iyumtush" target="_blank">GitHub</a></li>
-              <li><a href="https://linkedin.com/in/tushar-ingale" target="_blank">LinkedIn</a></li>
-              <li><a href="https://instagram.com/tushar.igl" target="_blank">Instagram</a></li>
-            </ul>
-          </div>
-
-          <div class="footer-text">
-            You're receiving this email because you contacted me via my site. If that wasn't you... it might've been your cat again 🐾
-          </div>
-        </div>
+      <body style="margin:0; padding:0; background-color:#f5f7fb; font-family: Arial, sans-serif; color: #111827;">
+        <table role="presentation" cellpadding="0" cellspacing="0" width="100%" style="background-color:#f5f7fb; padding: 40px 0;">
+          <tr>
+            <td align="center">
+              <table role="presentation" cellpadding="0" cellspacing="0" width="600" style="background-color:#ffffff; border-radius:16px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); padding: 40px;">
+                <tr>
+                  <td style="text-align: center; padding-bottom: 24px;">
+                    <h1 style="margin:0; font-size: 28px; font-weight: 700; color: #111827;">Message Received</h1>
+                    <p style="margin: 8px 0 0; font-size: 16px; color: #6b7280;">Thanks for contacting Tushar Ingale</p>
+                  </td>
+                </tr>
+                <tr>
+                  <td style="font-size: 16px; line-height: 1.5; color: #111827; padding-bottom: 24px;">
+                    <p style="margin:0;">Hi ${senderName},</p>
+                    <p style="margin:16px 0 0;">
+                      Thank you for reaching out. Your message has been received successfully, and I will get back to you as soon as possible.
+                    </p>
+                  </td>
+                </tr>
+                <tr>
+                  <td style="border: 1px solid #d1d5db; border-radius: 8px; padding: 20px; background-color: #fafafa; color: #111827; font-size: 14px; line-height: 1.5;">
+                    <p style="margin: 0 0 8px;"><strong>Reason:</strong> ${reasonToContact}</p>
+                    <p style="margin: 0 0 8px;"><strong>Email:</strong> ${senderEmail}</p>
+                    <p style="margin: 0;"><strong>Message:</strong><br />${senderMsg.replace(/\n/g, "<br>")}</p>
+                  </td>
+                </tr>
+                <tr>
+                  <td align="center" style="padding: 32px 0 16px;">
+                    <a href="https://tushardev-bice.vercel.app" target="_blank" style="background-color: #7c3aed; color: #ffffff; text-decoration: none; padding: 12px 24px; border-radius: 8px; font-weight: 600; font-size: 16px; display: inline-block;">
+                      Visit Portfolio
+                    </a>
+                  </td>
+                </tr>
+                <tr>
+                  <td style="text-align: center; font-size: 12px; color: #6b7280; padding-bottom: 24px;">
+                    You can reply directly to this email if you have additional information.
+                  </td>
+                </tr>
+                <tr>
+                  <td style="border-top: 1px solid #e5e7eb; margin: 0 0 24px;"></td>
+                </tr>
+                <tr>
+                  <td style="text-align: center; font-size: 14px; color: #6b7280; line-height: 1.4;">
+                    <p style="margin: 0 0 4px; font-weight: 600; color: #111827;">Tushar Ingale</p>
+                    <p style="margin: 0 0 12px;">Full Stack Developer</p>
+                    <p style="margin: 0;">
+                      <a href="https://github.com/iyumtush" target="_blank" style="color: #7c3aed; text-decoration: none; margin-right: 16px;">GitHub</a>
+                      <a href="https://linkedin.com/in/tushar-ingale" target="_blank" style="color: #7c3aed; text-decoration: none;">LinkedIn</a>
+                    </p>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+        </table>
       </body>
     </html>
   `;
