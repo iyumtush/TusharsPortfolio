@@ -71,30 +71,33 @@ app.post("/api/send", async (req: express.Request, res: express.Response) => {
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <title>Message Received</title>
       </head>
-      <body style="margin:0; padding:0; background-color:#f5f7fb; font-family: Arial, sans-serif; color: #111827;">
+      <body style="margin:0;padding:0;background:#f5f7fb;font-family:Arial,Helvetica,sans-serif;color:#111827;-webkit-text-size-adjust:100%;-ms-text-size-adjust:100%;">
         <table role="presentation" cellpadding="0" cellspacing="0" width="100%" style="background-color:#f5f7fb; padding: 40px 0;">
           <tr>
             <td align="center">
               <table role="presentation" cellpadding="0" cellspacing="0" width="600" style="background-color:#ffffff; border-radius:16px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); padding: 40px;">
                 <tr>
                   <td style="text-align: center; padding-bottom: 24px;">
-                    <h1 style="margin:0; font-size: 28px; font-weight: 700; color: #111827;">Message Received</h1>
-                    <p style="margin: 8px 0 0; font-size: 16px; color: #6b7280;">Thanks for contacting Tushar Ingale</p>
+                    <div style="display:inline-block;background:#f3e8ff;color:#7c3aed;padding:6px 12px;border-radius:999px;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;">Message Received</div>
+                    <h1 style="margin:18px 0 8px;font-size:30px;font-weight:700;color:#111827;">Thank you for reaching out.</h1>
+                    <p style="margin:0;color:#6b7280;font-size:16px;line-height:1.7;">Your message has been delivered successfully. I'll review it personally and get back to you as soon as possible.</p>
                   </td>
                 </tr>
                 <tr>
-                  <td style="font-size: 16px; line-height: 1.5; color: #111827; padding-bottom: 24px;">
-                    <p style="margin:0;">Hi ${senderName},</p>
-                    <p style="margin:16px 0 0;">
-                      Thank you for reaching out. Your message has been received successfully, and I will get back to you as soon as possible.
+                  <td style="font-size:16px;line-height:1.7;color:#111827 !important;padding-bottom:24px;">
+                    <p style="margin:0;color:#111827;font-size:16px;">Hi <strong>${senderName}</strong>,</p>
+                    <p style="margin:16px 0 0;color:#4b5563;line-height:1.8;">
+                    Thanks for taking the time to contact me. I've received your message and a copy of your submission is included below for your reference.
                     </p>
                   </td>
                 </tr>
                 <tr>
-                  <td style="border: 1px solid #d1d5db; border-radius: 8px; padding: 20px; background-color: #fafafa; color: #111827; font-size: 14px; line-height: 1.5;">
-                    <p style="margin: 0 0 8px;"><strong>Reason:</strong> ${reasonToContact}</p>
-                    <p style="margin: 0 0 8px;"><strong>Email:</strong> ${senderEmail}</p>
-                    <p style="margin: 0;"><strong>Message:</strong><br />${senderMsg.replace(/\n/g, "<br>")}</p>
+                  <td style="border:1px solid #d1d5db;border-radius:10px;padding:20px;background:#fafafa;color:#111827 !important;font-size:14px;line-height:1.7;">
+                    <table role="presentation" width="100%" cellpadding="8" cellspacing="0" style="font-size:14px;color:#111827;">
+                    <tr><td width="140" style="font-weight:600;color:#6b7280;">Reason</td><td>${reasonToContact}</td></tr>
+                    <tr><td width="140" style="font-weight:600;color:#6b7280;">Email</td><td>${senderEmail}</td></tr>
+                    <tr><td style="font-weight:600;color:#6b7280;vertical-align:top;">Message</td><td><div style="background:#fff;border:1px solid #e5e7eb;border-radius:8px;padding:14px;line-height:1.7;">${senderMsg.replace(/\n/g,"<br>")}</div></td></tr>
+                    </table>
                   </td>
                 </tr>
                 <tr>
@@ -106,7 +109,7 @@ app.post("/api/send", async (req: express.Request, res: express.Response) => {
                 </tr>
                 <tr>
                   <td style="text-align: center; font-size: 12px; color: #6b7280; padding-bottom: 24px;">
-                    You can reply directly to this email if you have additional information.
+                    Typically, I respond within 24 hours on business days.
                   </td>
                 </tr>
                 <tr>
@@ -114,11 +117,12 @@ app.post("/api/send", async (req: express.Request, res: express.Response) => {
                 </tr>
                 <tr>
                   <td style="text-align: center; font-size: 14px; color: #6b7280; line-height: 1.4;">
-                    <p style="margin: 0 0 4px; font-weight: 600; color: #111827;">Tushar Ingale</p>
-                    <p style="margin: 0 0 12px;">Full Stack Developer</p>
-                    <p style="margin: 0;">
-                      <a href="https://github.com/iyumtush" target="_blank" style="color: #7c3aed; text-decoration: none; margin-right: 16px;">GitHub</a>
-                      <a href="https://linkedin.com/in/tushar-ingale" target="_blank" style="color: #7c3aed; text-decoration: none;">LinkedIn</a>
+                    <p style="margin:0;font-weight:700;color:#111827;">Tushar Ingale</p>
+                    <p style="margin:6px 0 14px;color:#6b7280;">Full Stack Developer</p>
+                    <p style="margin:0;">
+                      <a href="https://tushardev-bice.vercel.app" style="color:#7c3aed;text-decoration:none;margin-right:18px;">Portfolio</a>
+                      <a href="https://github.com/iyumtush" style="color:#7c3aed;text-decoration:none;margin-right:18px;">GitHub</a>
+                      <a href="https://linkedin.com/in/tushar-ingale" style="color:#7c3aed;text-decoration:none;">LinkedIn</a>
                     </p>
                   </td>
                 </tr>
@@ -155,17 +159,46 @@ app.post("/api/send", async (req: express.Request, res: express.Response) => {
 
     // First request: send inquiry to yourself
     const inquiryHtml = `
-      <html>
-        <body>
-          <h2>New Portfolio Inquiry</h2>
-          <p><strong>Name:</strong> ${senderName}</p>
-          <p><strong>Email:</strong> ${senderEmail}</p>
-          <p><strong>Reason to Contact:</strong> ${reasonToContact}</p>
-          <p><strong>Message:</strong></p>
-          <p>${senderMsg.replace(/\n/g, "<br>")}</p>
-        </body>
-      </html>
-    `;
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>New Portfolio Inquiry</title>
+</head>
+<body style="margin:0;padding:32px;background:#f5f7fb;font-family:Arial,Helvetica,sans-serif;color:#111827;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+<tr>
+<td align="center">
+<table role="presentation" width="620" cellpadding="0" cellspacing="0" style="background:#ffffff;border:1px solid #e5e7eb;border-radius:16px;padding:36px;box-shadow:0 8px 24px rgba(15,23,42,.08);">
+<tr><td>
+<div style="display:inline-block;background:#f3e8ff;color:#7c3aed;padding:6px 12px;border-radius:999px;font-size:12px;font-weight:700;letter-spacing:.04em;">NEW MESSAGE</div>
+<h1 style="margin:16px 0 8px;font-size:28px;color:#111827;">Portfolio Inquiry</h1>
+<p style="margin:0;color:#6b7280;line-height:1.6;">A visitor has submitted a new contact request from your portfolio website.</p>
+</td></tr>
+<tr><td style="padding-top:28px;">
+<table width="100%" cellpadding="12" cellspacing="0" style="border:1px solid #e5e7eb;border-radius:12px;background:#fafafa;">
+<tr><td style="color:#111827;"><strong>Name</strong><br>${senderName}</td></tr>
+<tr><td style="color:#111827;"><strong>Email</strong><br><a href="mailto:${senderEmail}" style="color:#7c3aed;text-decoration:none;">${senderEmail}</a></td></tr>
+<tr><td style="color:#111827;"><strong>Reason</strong><br>${reasonToContact}</td></tr>
+<tr><td style="color:#111827;"><strong>Message</strong><div style="margin-top:12px;background:#fff;border:1px solid #e5e7eb;border-radius:10px;padding:16px;line-height:1.7;">${senderMsg.replace(/\n/g,"<br>")}</div></td></tr>
+</table>
+</td></tr>
+<tr><td align="center" style="padding:30px 0 22px;">
+<a href="mailto:${senderEmail}?subject=Re:%20${encodeURIComponent(reasonToContact)}" style="display:inline-block;background:#7c3aed;color:#ffffff;text-decoration:none;padding:14px 28px;border-radius:10px;font-weight:600;">Reply to ${senderName}</a>
+</td></tr>
+<tr><td style="border-top:1px solid #e5e7eb;padding-top:18px;text-align:center;color:#6b7280;font-size:13px;line-height:1.7;">
+<strong style="color:#111827;">Tushar Ingale</strong><br>
+Full Stack Developer<br>
+<a href="https://tushardev-bice.vercel.app" style="color:#7c3aed;text-decoration:none;">Portfolio</a>
+</td></tr>
+</table>
+</td>
+</tr>
+</table>
+</body>
+</html>
+`;
 
     const inquiryResponse = await fetch("https://api.brevo.com/v3/smtp/email", {
       method: "POST",
