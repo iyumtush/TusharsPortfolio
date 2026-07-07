@@ -23,7 +23,11 @@ export const ContactFormCard = () => {
 
     const sendEmailPromise = new Promise(async (resolve, reject) => {
       try {
-        const apiUrl = process.env.NEXT_PUBLIC_API_URL || "http://localhost:5001";
+        const apiUrl = process.env.NEXT_PUBLIC_API_URL;
+
+        if (!apiUrl) {
+          throw new Error("NEXT_PUBLIC_API_URL is not configured.");
+        }
         const response = await fetch(`${apiUrl}/api/send`, {
           method: "POST",
           headers: {
@@ -37,6 +41,8 @@ export const ContactFormCard = () => {
           }),
         });
 
+        console.log("Sending request to:", `${apiUrl}/api/send`);
+        console.log("Response status:", response.status);
         const data = await response.json();
 
         if (response.ok) {
