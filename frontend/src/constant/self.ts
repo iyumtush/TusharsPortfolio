@@ -2,7 +2,7 @@ export const selfData = {
   name: "Tushar Ingale",
   first_name: "Tushar",
   last_name: "Ingale",
-  jobTitle: "Student Developer",
+  jobTitle: "Full Stack Developer",
   workFor: "RTMNU",
   current_location: {
     city: "Nagpur",
@@ -25,12 +25,12 @@ export const selfData = {
     "Solution Sorcerer",
     "Joyful Juggler",
   ],
-  desc: "I design and build tools that live on the internet.",
-  bio: "I'm a student developer passionate about crafting digital experiences. I love building intuitive web apps, exploring new technologies, and turning creative ideas into accessible tools.",
+  desc: "I architect and build full-stack web applications and AI-driven platforms.",
+  bio: "Computer Science graduate and Full-Stack Developer experienced in building production web applications, scalable Spring Boot backends, and AI-powered products.",
   about: [
-    "Hi, I'm a student developer who likes breaking things just to figure out how to fix them usually with JavaScript and snacks. I build web apps that try their best to work on the first try (no promises though).",
-    "React and Tailwind are my daily tools, and I'm currently exploring the mysterious land of backend development where bugs go to multiply. Full-stack dreams, coffee-fueled nights, and lots of console.log.",
-    "When I'm not coding, I'm either daydreaming startup ideas, lurking on GitHub, or explaining to my friends why 'it works on my machine' is totally valid. I love creating stuff that’s fun, functional, and maybe a little chaotic.",
+    "Hey! I'm Tushar — a Computer Science graduate from RTMNU, Nagpur, and a full-stack developer passionate about turning complex problems into elegant, production-ready software. My journey in CS evolved from tinkering with code to architecting scalable systems, grounded in solid computer science fundamentals, data structures, and modern software engineering.",
+    "My core stack revolves around React, Next.js, TypeScript, and Tailwind CSS for crafting responsive, intuitive frontends, paired with Java Spring Boot and Node.js/Express for robust backend APIs and microservices. I work with PostgreSQL, MySQL, and Prisma ORM, and actively integrate LLMs and GenAI workflows (Google Gemini, LangChain, vector search) into practical applications like FinMitra.",
+    "From shipping client-facing features during my Full Stack internship at IT-NetworkZ Infosystems to engineering platforms like CollegeDocs and FinMitra, I love building end-to-end products that deliver real value. Beyond writing code, I'm constantly exploring modern cloud tooling, system design, and open-source tech.",
   ],
 
   socials_username: {

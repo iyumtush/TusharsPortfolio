@@ -57,7 +57,7 @@ export const About = () => {
               transition={{ duration: 0.2 }}
             >
               <div
-                className="w-full max-w-md h-80 rounded-2xl overflow-hidden relative border-2 group/image"
+                className="w-full max-w-md h-80 md:h-96 rounded-2xl overflow-hidden relative border-2 group/image"
                 style={{ borderColor: "hsl(var(--glass-border))" }}
               >
                 <div className="relative w-full h-full">
@@ -67,7 +67,7 @@ export const About = () => {
                     fill
                     loading="lazy"
                     sizes="(max-width: 768px) 100vw, 448px"
-                    className="object-cover transition-all duration-500 ease-out filter grayscale group-hover/image:grayscale-0 group-hover/image:scale-105"
+                    className="object-cover object-top transition-all duration-500 ease-out filter grayscale group-hover/image:grayscale-0 group-hover/image:scale-105"
                   />
                   <div className="absolute inset-0 bg-gradient-to-br from-transparent via-transparent to-primary/5 opacity-0 group-hover/image:opacity-100 transition-opacity duration-500" />
                 </div>
