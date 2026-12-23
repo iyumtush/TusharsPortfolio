@@ -23,6 +23,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     ...mainPageEntries,
     {
+      url: `${baseUrl}/certifications`,
+      lastModified,
+      changeFrequency: "monthly" as const,
+      priority: 0.7,
+    },
+    {
       url: `${baseUrl}/resume`,
       lastModified,
       changeFrequency: "monthly" as const,

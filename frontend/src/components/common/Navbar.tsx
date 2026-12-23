@@ -20,6 +20,7 @@ export const Navbar = () => {
   const lastScrollY = useRef(0);
   const pathname = usePathname();
   const isResumePage = pathname === "/resume";
+  const isCertificationsPage = pathname === "/certifications";
 
   useEffect(() => {
     const handleScroll = () => {
@@ -89,7 +90,18 @@ export const Navbar = () => {
             </span>
           </Link>
 
-          <div className="hidden sm:block">
+          <div className="hidden sm:flex items-center gap-3">
+            <Button
+              variant="outline"
+              asChild
+              className={`transition-all duration-200 ${
+                isCertificationsPage
+                  ? "border-primary bg-primary/15 text-primary"
+                  : "border-primary/30 hover:border-primary hover:bg-primary/10"
+              }`}
+            >
+              <Link href="/certifications">Certifications</Link>
+            </Button>
             <Button
               variant="outline"
               asChild
@@ -130,11 +142,28 @@ export const Navbar = () => {
         {/* Mobile Menu */}
         <div
           className={`sm:hidden overflow-hidden transition-all duration-300 ease-out ${
-            isMenuOpen ? "max-h-40 opacity-100" : "max-h-0 opacity-0"
+            isMenuOpen ? "max-h-56 opacity-100" : "max-h-0 opacity-0"
           }`}
         >
           <div className="pt-4 pb-2 border-t border-border/50 mt-4">
             <div className="space-y-3">
+              <Button
+                variant="outline"
+                asChild
+                className={`w-full transition-all duration-200 ${
+                  isCertificationsPage
+                    ? "border-primary bg-primary/15 text-primary"
+                    : "border-primary/30 hover:border-primary hover:bg-primary/10"
+                }`}
+              >
+                <Link
+                  href="/certifications"
+                  onClick={() => setIsMenuOpen(false)}
+                  className="flex items-center justify-center"
+                >
+                  Certifications
+                </Link>
+              </Button>
               <Button
                 variant="outline"
                 asChild
