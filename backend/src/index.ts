@@ -20,8 +20,17 @@ const app = express();
 const PORT = process.env.PORT || 5000;
 
 // Enable CORS
+const envOrigins = (process.env.FRONTEND_URL || "")
+  .split(",")
+  .map((o) => o.trim().replace(/\/+$/, ""))
+  .filter(Boolean);
+
 const allowedOrigins = [
+  "https://iyumtush.runs-on.dev",
   "https://tushardev-bice.vercel.app",
+  "http://localhost:3000",
+  "http://localhost:3001",
+  ...envOrigins,
 ];
 
 app.use(
@@ -29,10 +38,11 @@ app.use(
     origin: (origin, callback) => {
       // Allow requests with no origin (like mobile apps or curl requests)
       if (!origin) return callback(null, true);
-      if (allowedOrigins.indexOf(origin) !== -1 || origin.endsWith(".vercel.app")) {
+      if (allowedOrigins.includes(origin) || origin.endsWith(".vercel.app")) {
         return callback(null, true);
       }
-      return callback(new Error("CORS policy violation"), false);
+      console.warn(`Blocked CORS origin: ${origin}`);
+      return callback(null, false);
     },
     methods: ["POST", "GET", "OPTIONS"],
     allowedHeaders: ["Content-Type", "Authorization"],
