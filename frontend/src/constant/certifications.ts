@@ -13,19 +13,22 @@ export interface CertificationItem {
   credentialId?: string;
   credentialUrl?: string;
   fileUrl?: string; // Place PDF/image files in public/docs/certifications/ and reference as "/docs/certifications/file.pdf"
+  previewUrl?: string; // Optional inline image/GIF preview displayed directly on the card
   description?: string;
   skills?: string[];
 }
 
 export const certificationsData: CertificationItem[] = [
   {
-    title: "AWS re/Start Cloud Practitioner Training",
-    issuer: "AWS re/Start",
-    date: "Jun – Sep 2026",
-    category: "Training",
+    title: "HackerRank Orchestrate",
+    issuer: "HackerRank",
+    date: "Jun 2026",
+    category: "Badge",
+    fileUrl: "/docs/certifications/hackerrank-orchestrate.jpg",
+    previewUrl: "/docs/certifications/hackerrank-orchestrate.jpg",
     description:
-      "Completed the AWS re/Start Cloud Practitioner cloud foundations training program.",
-    skills: ["AWS", "EC2", "S3", "Cloud Practitioner"],
+      "Participated in the June 2026 edition of HackerRank's Orchestrate by building and deploying an AI agent. Final Rank: #1032 / 1,773.",
+    skills: ["AI Agents", "Deployment", "Rank #1032 / 1,773"],
   },
   {
     title: "Project Internship — certwala.com",
@@ -55,7 +58,7 @@ export const certificationsData: CertificationItem[] = [
     category: "Training",
     credentialId: "j92e38q9gcx",
     credentialUrl: "https://trainings.internshala.com/verify_certificate",
-    fileUrl: "/docs/certifications/internshala-sql-analytics-ai.jpg",
+    fileUrl: "/docs/certifications/internshala-sql-analytics-ai.pdf",
     description:
       "6-week online training covering SQL fundamentals, filtering and retrieving data, data manipulation, and advanced queries.",
     skills: ["SQL", "Data Analytics", "Queries", "AI"],
@@ -67,7 +70,7 @@ export const certificationsData: CertificationItem[] = [
     category: "Training",
     credentialId: "2yzls5v2y9f",
     credentialUrl: "https://trainings.internshala.com/verify_certificate",
-    fileUrl: "/docs/certifications/internshala-core-java.jpg",
+    fileUrl: "/docs/certifications/internshala-core-java.pdf",
     description:
       "8-week online training covering Java fundamentals, OOP, advanced Java, database handling, GUI programming, and Java with AI.",
     skills: ["Core Java", "OOP", "Database Handling", "Java & AI"],
@@ -82,14 +85,5 @@ export const certificationsData: CertificationItem[] = [
     description:
       "Completed the online course on prompt engineering fundamentals and AI-assisted development with GitHub Copilot (30 June 2025).",
     skills: ["Prompt Engineering", "GitHub Copilot", "AI Workflows"],
-  },
-  {
-    title: "30 Days of Code Badge",
-    issuer: "HackerRank",
-    date: "Achievement",
-    category: "Badge",
-    description:
-      "Earned the 30 Days of Code achievement badge on HackerRank.",
-    skills: ["Problem Solving", "Java"],
   },
 ];

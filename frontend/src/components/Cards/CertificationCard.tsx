@@ -62,6 +62,7 @@ export const CertificationCard: FC<CertificationCardProps> = ({
     credentialId,
     credentialUrl,
     fileUrl,
+    previewUrl,
     description,
     skills,
   } = certification;
@@ -136,12 +137,35 @@ export const CertificationCard: FC<CertificationCardProps> = ({
           >
             {title}
           </h3>
+          {/* Issuer */}
           <p
             className="text-sm font-medium mb-3 font-inter"
             style={{ color: "hsl(var(--secondary))" }}
           >
             {issuer}
           </p>
+
+          {/* Optional Inline Preview (image / animated GIF) */}
+          {previewUrl && (
+            <a
+              href={fileUrl || previewUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="block mb-4 rounded-xl overflow-hidden border transition-all duration-300 hover:border-primary/60"
+              style={{
+                borderColor: "hsl(var(--glass-border))",
+                backgroundColor: "hsl(var(--void))",
+              }}
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={previewUrl}
+                alt={`${title} certificate`}
+                loading="lazy"
+                className="w-full h-auto object-contain transition-transform duration-300 group-hover:scale-[1.02]"
+              />
+            </a>
+          )}
 
           {/* Description */}
           {description && (
