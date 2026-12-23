@@ -2,7 +2,7 @@ export const selfData = {
   name: "Tushar Ingale",
   first_name: "Tushar",
   last_name: "Ingale",
-  jobTitle: "Java Developer | Aspiring SWE",
+  jobTitle: "Java Full Stack Developer | Aspiring SWE",
   workFor: "Open to Work",
   current_location: {
     city: "Nagpur",
@@ -16,18 +16,17 @@ export const selfData = {
   },
   email: "tusharingale654@gmail.com",
   roles: [
+    "Java Full Stack Developer",
+    "Java Backend Developer",
     "Software Engineer",
-    "Java Developer",
-    "Full Stack Developer",
-    "Backend Engineer",
-    "Chief Problem Solver",
+    "SDE-1",
   ],
-  desc: "I design and build scalable Java backends, full-stack applications, and AI-driven platforms.",
-  bio: "Computer Science graduate and Java Developer aspiring to be a Software Engineer. Experienced in building Spring Boot backends, full-stack web apps, and AI-integrated platforms.",
+  desc: "I build deployed Java Spring Boot backends, React frontends, and AI-powered web applications.",
+  bio: "Final-year CSE student (2027) and Java developer targeting SDE-1 and Java Full Stack Developer roles. Built two deployed apps with Spring Boot, Spring Security, JPA/Hibernate, SQL, and React.",
   about: [
-    "Hey! I'm Tushar — a Computer Science graduate and Java Developer aiming to build high-impact software as a Software Engineer. I focus on strong computer science fundamentals, object-oriented design, and developing reliable, scalable applications from the ground up.",
-    "My core technical foundation centers on Java and the Spring Boot ecosystem for engineering clean RESTful APIs, backend services, and database management with PostgreSQL and MySQL, complemented by React and TypeScript on the frontend.",
-    "I also enjoy building at the intersection of modern backends and artificial intelligence, integrating LLMs and Google Gemini into practical products. Projects like FinMitra (a full-stack AI financial platform built with Spring Boot and React) and CollegeDocs reflect my drive to ship end-to-end solutions that solve real problems.",
+    "I'm Tushar a final-year Computer Science student (2027) and Java Full Stack Developer actively seeking SDE-1 and Software Engineer roles.",
+    "My core stack centers on Java, Spring Boot, Spring Security, JPA/Hibernate, PostgreSQL, and MySQL on the backend, paired with React, Tailwind CSS, Docker, and the Gemini API to build and deploy full-stack apps.",
+    "What drives me is solving real-world problems through software by writing clean code that simplifies everyday workflows, connects people, and lets me keep exploring new technologies.",
   ],
 
   socials_username: {
